@@ -1,0 +1,2 @@
+const {adminDb,json,identify,cors}=require('../lib/server.js');
+module.exports=async(req,res)=>{cors(req,res);if(req.method==='OPTIONS')return res.status(204).end();if(req.method!=='GET')return json(res,405,{error:'Method not allowed'});if(!await identify(req))return json(res,401,{error:'Unauthorized'});const {data,error}=await adminDb().from('mcp_connectors').select('id,name,connector_type,allowed_tools').eq('enabled',true);if(error)return json(res,500,{error:'Unable to list connectors'});json(res,200,{connectors:data||[]})};

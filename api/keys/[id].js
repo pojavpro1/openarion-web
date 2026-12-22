@@ -1,0 +1,2 @@
+const {json,identify,cors}=require('../../lib/server.js');
+module.exports=async(req,res)=>{cors(req,res);if(req.method==='OPTIONS')return res.status(204).end();if(req.method!=='DELETE')return json(res,405,{error:'Method not allowed'});const who=await identify(req);if(!who)return json(res,401,{error:'Unauthorized'});const {error}=await who.db.from('api_keys').update({disabled:true}).eq('id',req.query.id).eq('user_id',who.profile.id);if(error)return json(res,500,{error:'Unable to revoke key'});return json(res,200,{success:true})};

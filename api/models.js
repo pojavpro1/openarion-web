@@ -1,0 +1,2 @@
+const {adminDb,json,cors}=require('../lib/server.js');
+module.exports=async(req,res)=>{cors(req,res);if(req.method==='OPTIONS')return res.status(204).end();if(req.method!=='GET')return json(res,405,{error:'Method not allowed'});try{const db=adminDb();const {data,error}=await db.from('models').select('id,name,provider,modality,enabled,description').eq('enabled',true).eq('access_tier','free').order('sort_order');if(error)throw error;json(res,200,{object:'list',data:data||[]})}catch(e){json(res,503,{error:'Model catalogue unavailable'})}};
